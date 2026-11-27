@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bijli Talk — Feel the spark</title>
+<meta name="description" content="Bijli Talk: talk to friendly people by audio or video, make new friends and send gifts. Download the Android app.">
+<meta name="theme-color" content="#7732EF">
+<meta property="og:title" content="Bijli Talk — Feel the spark">
+<meta property="og:description" content="Make new friends. Send gifts. Download Bijli Talk for Android.">
+<meta property="og:image" content="assets/og.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7732EF;
+    --purple-press: #5F22D1;
+    --gold: #FFCB42;
+    --gold-ink: #8A5A00;
+    --midnight: #25153F;
+    --lavender: #F5EFFF;
+    --white: #FFFFFF;
+    --plum: #746783;
+    --success: #087A58;
+
+    --bg: var(--lavender);
+    --surface: var(--white);
+    --surface-alt: #EDE3FF;
+    --ink: var(--midnight);
+    --ink-muted: var(--plum);
+    --border: #E4D8FA;
+    --primary-text: #6424D6;
+    --tint: #EBDDFF;
+    --gold-soft: #FFF3D1;
+    --shadow: 0 1px 2px rgba(37, 21, 63, .06), 0 8px 24px rgba(37, 21, 63, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #140C24;
+      --surface: #22163A;
+      --surface-alt: #2C1E49;
+      --ink: #FFFFFF;
+      --ink-muted: #C9BEDD;
+      --border: #3A2A5C;
+      --primary-text: #B795FF;
+      --tint: #33235A;
+      --gold-soft: #3A2C10;
+      --gold-ink: var(--gold);
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #140C24; --surface: #22163A; --surface-alt: #2C1E49; --ink: #FFFFFF; --ink-muted: #C9BEDD;
+    --border: #3A2A5C; --primary-text: #B795FF; --tint: #33235A; --gold-soft: #3A2C10; --gold-ink: var(--gold); --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "tnum" 0;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: Nunito, Inter, sans-serif; font-weight: 800; letter-spacing: -.01em; margin: 0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---------- nav ---------- */
+  .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; }
+  .nav.scrolled { border-bottom-color: var(--border); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+  .brand { display: flex; align-items: center; text-decoration: none; }
+  .brand svg { height: 34px; width: auto; }
+  .nav-links { display: flex; align-items: center; gap: 24px; font-weight: 600; font-size: 15px; }
+  .nav-links a { text-decoration: none; color: var(--ink-muted); }
+  .nav-links a:hover { color: var(--ink); }
+  @media (max-width: 760px) { .nav-links .hide-sm { display: none; } }
+
+  /* ---------- buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; font: 600 16px/1 Inter, sans-serif; text-decoration: none; border: 0; cursor: pointer; transition: transform .15s ease, background-color .15s ease; }
+  .btn:active { transform: scale(.98); }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn-primary { background: var(--purple); color: #fff; }
+  .btn-primary:hover { background: var(--purple-press); }
+  .btn-gold { background: var(--gold); color: var(--midnight); }
+  .btn-gold:hover { background: #FFC021; }
+  .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+  .btn-sm { min-height: 44px; padding: 0 18px; font-size: 15px; }
+  .btn[aria-disabled="true"] { opacity: .7; cursor: default; }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 48px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 48px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; background: var(--tint); color: var(--primary-text); font-weight: 600; font-size: 14px; padding: 6px 14px 6px 8px; border-radius: 999px; }
+  .eyebrow .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--purple); display: grid; place-items: center; }
+  .eyebrow .dot svg { width: 13px; height: 13px; }
+  .hero h1 { font-size: clamp(44px, 7vw, 76px); line-height: 1.02; margin: 18px 0 14px; }
+  .hero h1 .spark { color: var(--purple); position: relative; white-space: nowrap; }
+  :root[data-theme="dark"] .hero h1 .spark { color: #A57BFF; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero h1 .spark { color: #A57BFF; } }
+  .hero h1 .spark svg { position: absolute; width: .42em; height: .42em; right: -.42em; top: -.12em; animation: twinkle 2.6s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.82) rotate(18deg); opacity: .8; } }
+  .hero .sub { font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(20px, 2.6vw, 26px); color: var(--ink); margin: 0 0 12px; }
+  .hero p.lead { font-size: 18px; color: var(--ink-muted); max-width: 520px; margin: 0 0 28px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cta-meta { margin-top: 14px; font-size: 14px; color: var(--ink-muted); }
+  .cta-meta b { color: var(--ink); font-weight: 600; }
+
+  .hero-art { position: relative; display: flex; justify-content: center; }
+  .blob { position: absolute; inset: 6% -4% 0 4%; background: radial-gradient(closest-side, color-mix(in srgb, var(--purple) 22%, transparent), transparent); filter: blur(8px); }
+  .phone { position: relative; width: min(300px, 78vw); aspect-ratio: 600 / 1298; border-radius: 44px; padding: 10px; background: var(--midnight); box-shadow: 0 30px 60px -20px rgba(37, 21, 63, .45); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; }
+  .phone.tilt { transform: rotate(-4deg); }
+  .float-card { position: absolute; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); font-size: 14px; font-weight: 600; }
+  .float-card .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+  .float-card small { display: block; font-weight: 500; color: var(--ink-muted); font-size: 12px; }
+  .fc-1 { left: -6%; top: 18%; animation: bob 5s ease-in-out infinite; }
+  .fc-2 { right: -4%; bottom: 16%; animation: bob 5s ease-in-out -2.5s infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  @media (max-width: 900px) {
+    .hero { padding-top: 28px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .cta-row { justify-content: center; }
+    .fc-1 { left: 0; } .fc-2 { right: 0; }
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 72px 0; }
+  .section-head { max-width: 640px; margin: 0 0 36px; }
+  .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .kicker { color: var(--primary-text); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
+  .section-head h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.1; margin-bottom: 12px; }
+  .section-head p { color: var(--ink-muted); font-size: 17px; margin: 0; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 760px) { .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
+  .card h3 { font-size: 19px; margin: 14px 0 6px; }
+  .card p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+  .icon-disc { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: var(--tint); color: var(--purple); }
+  .icon-disc.gold { background: var(--gold-soft); color: var(--gold-ink); }
+  .icon-disc svg { width: 26px; height: 26px; }
+  :root[data-theme="dark"] .icon-disc { color: #B795FF; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .icon-disc:not(.gold) { color: #B795FF; } }
+
+  .steps { counter-reset: step; }
+  .step { position: relative; }
+  .step .n { counter-increment: step; width: 36px; height: 36px; border-radius: 50%; background: var(--purple); color: #fff; font: 800 17px/36px Nunito, sans-serif; text-align: center; }
+  .step .n::before { content: counter(step); }
+
+  /* ---------- listener band ---------- */
+  .band { background: var(--midnight); color: #fff; border-radius: 32px; padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
+  .band::after { content: ""; position: absolute; width: 380px; height: 380px; right: -120px; top: -140px; border-radius: 50%; border: 1px solid rgba(255,255,255,.08); }
+  .band h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; margin: 0 0 12px; }
+  .band p { color: #D9CFEA; margin: 0 0 22px; font-size: 17px; }
+  .band .kicker { color: var(--gold); }
+  .band ul { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 12px; }
+  .band li { display: flex; gap: 12px; align-items: flex-start; }
+  .band li svg { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+  .band .phones { display: flex; justify-content: center; gap: 16px; }
+  .band .phone { width: min(230px, 40vw); border-radius: 36px; padding: 8px; background: #3A2A5C; }
+  .band .phone img { border-radius: 28px; }
+  .band .phone:nth-child(2) { margin-top: 48px; }
+  @media (max-width: 900px) { .band { grid-template-columns: 1fr; padding: 32px 22px; } }
+
+  /* ---------- screens strip ---------- */
+  .screens { display: flex; gap: 20px; overflow-x: auto; padding: 8px 4px 20px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .screens figure { margin: 0; flex: 0 0 auto; scroll-snap-align: center; text-align: center; }
+  .screens .phone { width: 230px; border-radius: 36px; padding: 8px; }
+  .screens .phone img { border-radius: 28px; }
+  .screens figcaption { margin-top: 12px; font-weight: 600; font-size: 15px; }
+  .screens figcaption span { display: block; font-weight: 400; color: var(--ink-muted); font-size: 13px; }
+
+  /* ---------- download ---------- */
+  .download { background: var(--purple); color: #fff; border-radius: 32px; padding: 48px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 32px; align-items: center; position: relative; overflow: hidden; }
+  .download h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.08; margin-bottom: 10px; }
+  .download p { color: #EADFFF; margin: 0 0 24px; font-size: 17px; }
+  .download .btn-ghost { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.28); }
+  .download .meta { margin-top: 16px; font-size: 14px; color: #E2D5FF; }
+  .download .qr { justify-self: center; background: #fff; border-radius: 24px; padding: 16px; text-align: center; color: var(--midnight); font-size: 13px; font-weight: 600; }
+  .download .qr img { width: 180px; height: 180px; image-rendering: pixelated; }
+  .download .spark-bg { position: absolute; width: 140px; right: 28%; top: -30px; opacity: .2; }
+  @media (max-width: 860px) { .download { grid-template-columns: 1fr; padding: 32px 22px; text-align: center; } .download .cta-row { justify-content: center; } .download .qr { display: none; } }
+
+  .install { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+  @media (max-width: 960px) { .install { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .install { grid-template-columns: 1fr; } }
+  .install .card h3 { font-size: 17px; }
+  .note { margin-top: 16px; background: var(--gold-soft); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); color: var(--ink); border-radius: 18px; padding: 16px 18px; display: flex; gap: 12px; font-size: 15px; }
+  .note svg { width: 22px; height: 22px; flex: none; color: var(--gold-ink); margin-top: 1px; }
+  .note b { font-weight: 600; }
+
+  /* ---------- faq ---------- */
+  .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+  details { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 0 20px; }
+  summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 600; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 700 22px/1 Inter, sans-serif; color: var(--primary-text); transition: transform .2s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 18px; color: var(--ink-muted); font-size: 15px; }
+
+  /* ---------- footer ---------- */
+  footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); margin-top: 24px; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; color: var(--ink-muted); font-size: 14px; }
+  footer .brand svg { height: 28px; }
+  .tagline { font-family: Nunito, sans-serif; font-weight: 800; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1.5c.9 0 1.1 1 1.4 2.2 1.1 4.2 2.2 5.3 6.4 6.4 1.2.3 2.2.5 2.2 1.4s-1 1.1-2.2 1.4c-4.2 1.1-5.3 2.2-6.4 6.4-.3 1.2-.5 2.2-1.4 2.2s-1.1-1-1.4-2.2c-1.1-4.2-2.2-5.3-6.4-6.4C2.6 12.6 1.5 12.4 1.5 11.5s1-1.1 2.2-1.4c4.2-1.1 5.3-2.2 6.4-6.4.3-1.2.5-2.2 1.4-2.2z" fill="#FFCB42"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 12.6c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.24 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.81 1.4-.02 2.29-1.27 3.14-2.53.99-1.45 1.4-2.86 1.42-2.93-.03-.01-2.72-1.04-2.75-4.12zM13.79 4.97c.72-.87 1.2-2.07 1.07-3.27-1.03.04-2.28.69-3.02 1.55-.66.77-1.24 2-1.09 3.18 1.15.09 2.32-.58 3.04-1.46z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M8.2 3.5 9.8 7.3a1.4 1.4 0 0 1-.4 1.6L7.9 10.1a11 11 0 0 0 6 6l1.2-1.5a1.4 1.4 0 0 1 1.6-.4l3.8 1.6a1.4 1.4 0 0 1 .8 1.6l-.5 2.2a2 2 0 0 1-2 1.6A17 17 0 0 1 2.8 5.2a2 2 0 0 1 1.6-2l2.2-.5a1.4 1.4 0 0 1 1.6.8z"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 5-3v9l-5-3"/></g></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4.5" rx="1.5"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5M12 8v13M12 8S10.8 3.5 8.2 3.5a2.2 2.2 0 0 0 0 4.5H12zm0 0s1.2-4.5 3.8-4.5a2.2 2.2 0 0 1 0 4.5H12z"/></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 20.5S3 15.3 3 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 9 2.2c0 6.1-9 11.3-9 11.3z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></g></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10M9 3v2M6.5 5s.8 4.5 5.5 7M11.5 5S10 10.5 4 13"/><path d="m13 21 4-9 4 9M14.4 18h5.2"/></g></symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24"><path d="M7 3.5h10l4.5 5.2L12 20.8 2.5 8.7z" fill="#FFCB42" stroke="#B87A00" stroke-width="1.3" stroke-linejoin="round"/><path d="M2.5 8.7h19M9.3 3.5 7.7 8.7 12 20.8l4.3-12.1-1.6-5.2" fill="none" stroke="#B87A00" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5V18a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-3M4 7.5A2.5 2.5 0 0 1 6.5 5H17v2.5"/><path d="M4 7.5h15a1 1 0 0 1 1 1V12"/><path d="M21 12h-4a2 2 0 0 0 0 4h4z"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#FFCB42"/><path d="m7.5 12.2 3 3 6-6.2" fill="none" stroke="#25153F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11.5M7 10.5l5 5 5-5M4.5 20h15"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Bijli Talk home">
+      <svg viewBox="0 0 151 38" role="img" aria-label="Bijli Talk" id="logo"></svg>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#listeners">Become a listener</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"><svg aria-hidden="true"><use href="#i-spark"/></svg></span>Audio &amp; video calls with friendly people</span>
+        <h1>Feel the <span class="spark">spark.<svg aria-hidden="true"><use href="#i-spark"/></svg></span></h1>
+        <p class="sub">Make new friends. Send gifts.</p>
+        <p class="lead">Bijli Talk connects you with warm, verified listeners for a real conversation — by voice or video, in your language, whenever you feel like talking.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/futurefluxai/bijli-talk-apk/releases/download/v1.0.0-38/bijlitalk-1.0.0-38.apk" data-apk>
+            <svg aria-hidden="true"><use href="#i-android"/></svg>Download for Android
+          </a>
+          <span class="btn btn-ghost" aria-disabled="true" title="Coming soon to the App Store"><svg aria-hidden="true"><use href="#i-apple"/></svg>iPhone · coming soon</span>
+        </div>
+        <p class="cta-meta">Version <b class="num">1.0.0 (38)</b> · APK · about <b class="num">231 MB</b></p>
+      </div>
+
+      <div class="hero-art">
+        <div class="blob" aria-hidden="true"></div>
+        <div class="phone tilt"><img src="assets/screen-home.jpg" alt="Bijli Talk listener home screen showing the online status card, today's activity and friendship level" width="600" height="1298"></div>
+        <div class="float-card fc-1" aria-hidden="true">
+          <span class="ic" style="background:var(--tint);color:var(--purple)"><svg width="20" height="20"><use href="#i-video"/></svg></span>
+          <span>Video call<small>HD, face to face</small></span>
+        </div>
+        <div class="float-card fc-2" aria-hidden="true">
+          <span class="ic" style="background:var(--gold-soft)"><svg width="22" height="22"><use href="#i-gift"/></svg></span>
+          <span>Gift sent<small>with a full-screen animation</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" style="padding-top:24px">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="kicker">How it works</div>
+        <h2>A great conversation in three taps</h2>
+      </div>
+      <div class="grid-3 steps">
+        <div class="card step"><div class="n" aria-hidden="true"></div><h3>Find someone to talk to</h3><p>Browse people who are online now, filter by language, or tap Random for a surprise match.</p></div>
+        <div class="card step"><div class="n" aria-hidden="true"></div><h3>Call by voice or video</h3><p>Top up Gold Coins and start a call. You always see the per-minute price before you connect.</p></div>
+        <div class="card step"><div class="n" aria-hidden="true"></div><h3>Send a gift, make a friend</h3><p>Brighten their day with an animated gift, then add them as a friend to talk again.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Why Bijli Talk</div>
+        <h2>Built for real, comfortable conversations</h2>
+        <p>Everything you need to connect — and nothing that gets in the way.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card"><div class="icon-disc"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><h3>Voice calls</h3><p>Crisp audio calls when you just want to talk.</p></div>
+        <div class="card"><div class="icon-disc"><svg aria-hidden="true"><use href="#i-video"/></svg></div><h3>Video calls</h3><p>Face-to-face calls with optional beauty filters.</p></div>
+        <div class="card"><div class="icon-disc gold"><svg aria-hidden="true"><use href="#i-gift"/></svg></div><h3>Animated gifts</h3><p>Send gifts that play full-screen for both of you.</p></div>
+        <div class="card"><div class="icon-disc"><svg aria-hidden="true"><use href="#i-heart"/></svg></div><h3>Friends</h3><p>Add people you click with and call them again.</p></div>
+        <div class="card"><div class="icon-disc"><svg aria-hidden="true"><use href="#i-lang"/></svg></div><h3>Your language</h3><p>Find listeners who speak Telugu, Hindi, Tamil and more.</p></div>
+        <div class="card"><div class="icon-disc"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Private by design</h3><p>Calls are never recorded. Report or block anyone in one tap.</p></div>
+        <div class="card"><div class="icon-disc gold"><svg aria-hidden="true"><use href="#i-wallet"/></svg></div><h3>Simple Gold Coins</h3><p>Top up securely and pay only for the minutes you talk.</p></div>
+        <div class="card"><div class="icon-disc"><svg aria-hidden="true"><use href="#i-users"/></svg></div><h3>Verified listeners</h3><p>Every listener is reviewed before they can take calls.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTENERS -->
+  <section id="listeners">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <div class="kicker">For listeners</div>
+          <h2>Love talking? Earn diamonds for it.</h2>
+          <p>Apply to become a listener, go online when it suits you, and earn diamonds for every minute you talk and every gift you receive.</p>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Go online or take a break with one tap</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Earn per minute on calls, plus diamonds from gifts and events</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Level up as you make friends and earn more per diamond</span></li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Withdraw to your verified UPI or bank account — reviewed and paid by our finance team</span></li>
+          </ul>
+          <a class="btn btn-gold" href="#download"><svg aria-hidden="true"><use href="#i-diamond"/></svg>Get the app &amp; apply</a>
+        </div>
+        <div class="phones">
+          <div class="phone"><img src="assets/screen-earnings.jpg" alt="Earnings screen with diamond balance, summary and earnings trend" width="600" height="1298" loading="lazy"></div>
+          <div class="phone"><img src="assets/screen-calls.jpg" alt="Calls screen with weekly stats, filters and call history" width="600" height="1298" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENS -->
+  <section id="screens" style="padding-top:24px">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="kicker">Inside the app</div>
+        <h2>Fresh, friendly and easy to use</h2>
+        <p>Light and dark mode, big clear numbers and no clutter.</p>
+      </div>
+      <div class="screens" tabindex="0" aria-label="App screenshots">
+        <figure><div class="phone"><img src="assets/screen-home.jpg" alt="" width="600" height="1298" loading="lazy"></div><figcaption>Home<span>Go online in one tap</span></figcaption></figure>
+        <figure><div class="phone"><img src="assets/screen-calls.jpg" alt="" width="600" height="1298" loading="lazy"></div><figcaption>Calls<span>Every conversation, grouped by day</span></figcaption></figure>
+        <figure><div class="phone"><img src="assets/screen-earnings.jpg" alt="" width="600" height="1298" loading="lazy"></div><figcaption>Earnings<span>Clear balances and trends</span></figcaption></figure>
+        <figure><div class="phone"><img src="assets/screen-events.jpg" alt="" width="600" height="1298" loading="lazy"></div><figcaption>Events<span>Special challenges and rewards</span></figcaption></figure>
+      </div>
+      <p style="text-align:center;color:var(--ink-muted);font-size:13px;margin:4px 0 0">Screens show sample data.</p>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download">
+    <div class="wrap">
+      <div class="download">
+        <svg class="spark-bg" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg>
+        <div>
+          <h2>Download Bijli Talk</h2>
+          <p>Get the Android app now. iPhone is coming soon to the App Store.</p>
+          <div class="cta-row">
+            <a class="btn btn-gold" href="https://github.com/futurefluxai/bijli-talk-apk/releases/download/v1.0.0-38/bijlitalk-1.0.0-38.apk" data-apk>
+              <svg aria-hidden="true"><use href="#i-download"/></svg>Download APK
+            </a>
+            <span class="btn btn-ghost" aria-disabled="true"><svg aria-hidden="true"><use href="#i-apple"/></svg>iPhone · coming soon</span>
+          </div>
+          <p class="meta">Version <span class="num">1.0.0 (38)</span> · about <span class="num">231 MB</span> · <a href="https://github.com/futurefluxai/bijli-talk-apk/releases" style="color:#fff">All releases</a></p>
+        </div>
+        <div class="qr"><img src="assets/qr.png" alt="QR code to download the Bijli Talk Android app" width="180" height="180">Scan with your phone</div>
+      </div>
+
+      <div class="section-head" style="margin:48px 0 0">
+        <div class="kicker">Installing on Android</div>
+        <h2 style="font-size:28px">Four quick steps</h2>
+      </div>
+      <div class="install">
+        <div class="card"><div class="icon-disc"><svg aria-hidden="true"><use href="#i-download"/></svg></div><h3>1. Download</h3><p>Tap <b>Download APK</b> and wait for the file to finish.</p></div>
+        <div class="card"><div class="icon-disc"><svg aria-hidden="true"><use href="#i-android"/></svg></div><h3>2. Open the file</h3><p>Tap the download. If asked, allow your browser to <b>install unknown apps</b>.</p></div>
+        <div class="card"><div class="icon-disc"><svg aria-hidden="true"><use href="#i-check"/></svg></div><h3>3. Install &amp; sign in</h3><p>Tap <b>Install</b>, open Bijli Talk and sign in with your phone number.</p></div>
+        <div class="card"><div class="icon-disc gold"><svg aria-hidden="true"><use href="#i-shield"/></svg></div><h3>4. Allow call access</h3><p>Listeners: allow notifications and “Display over other apps” so calls can ring.</p></div>
+      </div>
+      <div class="note" role="note">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>
+        <div><b>See “App was denied access”?</b> Android blocks some permissions for apps installed from a file. Open <b>Settings → Apps → Bijli Talk</b>, tap <b>⋮</b> (top-right) → <b>Allow restricted settings</b>, confirm, then turn on <b>Display over other apps</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="kicker">FAQ</div>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Is Bijli Talk free to download?</summary><p>Yes. Downloading and signing up are free. Calls are paid per minute with Gold Coins, and the price is shown before every call.</p></details>
+        <details><summary>Are my calls recorded?</summary><p>No. Bijli Talk never records your calls. You can report or block anyone directly from the call screen.</p></details>
+        <details><summary>How do listeners get paid?</summary><p>Listeners earn diamonds from calls, gifts and events. Diamonds can be withdrawn to a verified UPI ID or bank account; every withdrawal is reviewed and paid by the Bijli Talk finance team.</p></details>
+        <details><summary>Is there an iPhone app?</summary><p>The iPhone app is coming soon to the App Store. Right now you can download the Android app from this page.</p></details>
+        <details><summary>Why does Android warn me when installing?</summary><p>Android shows a warning for any app installed from a file instead of an app store. That's normal for this download — follow the four install steps above.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Bijli Talk home"><svg viewBox="0 0 151 38" role="img" aria-label="Bijli Talk" id="logo-foot"></svg></a>
+    <span class="tagline">Feel the spark.</span>
+    <span>© <span id="yr">2026</span> Bijli Talk</span>
+  </div>
+</footer>
+
+<script>
+  // Inline the brand logo so its purple can follow light/dark mode (gold stays gold).
+  (function () {
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+    function paint(svgText) {
+      var ink = dark && dark.matches ? '#FFFFFF' : '#7732EF';
+      var inner = svgText.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/#7732EF/gi, ink);
+      ['logo', 'logo-foot'].forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = inner; });
+    }
+    fetch('assets/logo.svg').then(function (r) { return r.text(); }).then(function (t) {
+      paint(t);
+      if (dark && dark.addEventListener) dark.addEventListener('change', function () { paint(t); });
+    }).catch(function () {});
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    var nav = document.getElementById('nav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  })();
+</script>
+</body>
+</html>
